@@ -1,0 +1,50 @@
+    The first line is the name of the md test
+mode = NVT #可选Minimization, NVE, NVT, NPT
+default_in_file_prefix = ./ALA
+coordinate_in_file = ./output/SITS/restart_SITS_ob_1_coordinate.txt
+velocity_in_file = ./output/SITS/restart_SITS_ob_1_velocity.txt
+
+dt = 2e-3 #模拟步长，单位ps
+step_limit = 1000000 #模拟总步数
+write_information_interval = 200 #保存中间信息的间隔
+write_restart_file_interval = 200  #保存重启坐标和速度的间隔
+molecule_map_output = 1 #保存的坐标按分子整体进行周期性映射
+
+
+#近邻表相关设置
+cutoff = 8.0   #近程力的截断半径
+skin = 2.0   #截断半径的外延半径
+neighbor_list
+{
+    refresh_interval = 0 #更新间隔，0表示有原子距上次更新近邻表移动超过skin_permit * skin后自动更新，其他整数则每隔对应步数更新
+    skin_permit = 0.5 #自动更新时的参数
+    max_atom_in_grid_numbers = 128 #近邻表中每个空间格点中存储的最大原子数
+    max_neighbor_numbers = 1200 #每个原子的最大近邻数
+}
+
+#热浴相关
+target_temperature = 300.0 #模拟的目标平衡温度，单位为开
+thermostat = middle_langevin #可选热浴见下
+middle_langevin #居中图示的langevin算法
+{
+    gamma = 1.0  #摩擦系数（碰撞频率），单位为ps^-1
+    
+}
+velocity_max = 20.0 #迭代时速度的最大值，单位为埃每皮秒
+
+constrain_mode = SHAKE
+
+SITS
+{
+    mode = iteration
+    atom_numbers = 22
+    T_high = 650
+    k_numbers = 100
+    T_low = 273
+    pe_b = 34.23
+    pe_a = 1
+}
+
+#其他参数
+end_pause = 0 #程序运行结束后是否需要输入任意键退出
+device = 0 #使用的GPU设备

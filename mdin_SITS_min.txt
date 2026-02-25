@@ -1,0 +1,23 @@
+    The first line is the name of the md test
+mode = Minimization #可选Minimization, NVE, NVT, NPT
+default_in_file_prefix = ./ALA
+
+dt = 2e-3 #模拟步长，单位ps
+step_limit = 100000 #模拟总步数
+write_information_interval = 500 #保存中间信息的间隔
+write_restart_file_interval = 500  #保存重启坐标和速度的间隔
+molecule_map_output = 1 #保存的坐标按分子整体进行周期性映射
+
+
+#近邻表相关设置
+cutoff = 8.0   #近程力的截断半径
+skin = 2.0   #截断半径的外延半径
+neighbor_list
+{
+    refresh_interval = 0 #更新间隔，0表示有原子距上次更新近邻表移动超过skin_permit * skin后自动更新，其他整数则每隔对应步数更新
+    skin_permit = 0.5 #自动更新时的参数
+    max_atom_in_grid_numbers = 128 #近邻表中每个空间格点中存储的最大原子数
+    max_neighbor_numbers = 1200 #每个原子的最大近邻数
+}
+
+constrain_mode = SHAKE
